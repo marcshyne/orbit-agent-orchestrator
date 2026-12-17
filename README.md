@@ -139,7 +139,7 @@ test/           node:test suites (no network needed)
 
 Run it as a service: copy [`deploy/orbit-bot.service`](deploy/orbit-bot.service) to `~/.config/systemd/user/orbit.service`, adjust `WorkingDirectory`, then `systemctl --user enable --now orbit` (and `loginctl enable-linger $USER` so it survives logout).
 
-Docker: `docker compose up -d` builds [`deploy/Dockerfile`](deploy/Dockerfile) and mounts `.env`, `data/` and a home directory for agent logins. No ports are published.
+Docker: `docker compose up -d` builds [`deploy/Dockerfile`](deploy/Dockerfile) and mounts `.env`, `data/` and a home directory for agent logins. No ports are published. The image includes the Claude Code CLI (`--build-arg CLAUDE_CODE_VERSION=x.y.z` pins a version); sign in with `docker compose exec orbit claude auth login` or set `CLAUDE_CODE_OAUTH_TOKEN` in `.env`.
 
 <!-- SCREENSHOT: npm run doctor output (docs/assets/doctor.png) -->
 
